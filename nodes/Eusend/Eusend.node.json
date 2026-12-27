@@ -1,0 +1,10 @@
+{
+	"node": "@eusend_dev/n8n-nodes-eusend.eusend",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Communication", "Marketing & Content"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://eusend.dev/docs/integrations/n8n" }],
+		"primaryDocumentation": [{ "url": "https://eusend.dev/docs/integrations/n8n" }]
+	}
+}

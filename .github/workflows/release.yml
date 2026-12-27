@@ -1,0 +1,50 @@
+name: release
+
+# Publishes @eusend_dev/n8n-nodes-eusend to npm when a `v*` tag is pushed. The tag comes from the
+# eusend monorepo: `bun run sdk:release n8n patch`.
+#
+# n8n only verifies nodes published from GitHub Actions with provenance. Uploads use npm Trusted
+# Publishing, which is configured on npmjs.com against this repo and this filename.
+
+on:
+  push:
+    tags: ['v*']
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Update npm
+        run: npm install -g npm@latest
+
+      - name: Tag must match the version in package.json
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          pkg=$(node -p "require('./package.json').version")
+          if [ "$pkg" != "$tag" ]; then
+            echo "::error::package.json says $pkg, tag says $tag"
+            exit 1
+          fi
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - run: npm test
+
+      # Lints, builds and publishes with provenance.
+      - run: npm run release

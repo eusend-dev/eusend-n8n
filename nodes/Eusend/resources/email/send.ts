@@ -1,0 +1,220 @@
+import type { INodeProperties } from 'n8n-workflow';
+import { templateSelect } from '../../shared/descriptions';
+
+const showForSend = { resource: ['email'], operation: ['send'] };
+
+export const emailSendDescription: INodeProperties[] = [
+	{
+		displayName: 'From',
+		name: 'from',
+		type: 'string',
+		required: true,
+		default: '',
+		placeholder: 'e.g. Acme <hello@example.com>',
+		description: 'The sender. The domain must be verified in your eusend workspace.',
+		displayOptions: { show: showForSend },
+	},
+	{
+		displayName: 'To',
+		name: 'to',
+		type: 'string',
+		required: true,
+		default: '',
+		placeholder: 'e.g. nathan@example.com',
+		description:
+			'Recipient addresses without names, separated by commas. They can all see each other.',
+		displayOptions: { show: showForSend },
+	},
+	{
+		displayName: 'Content',
+		name: 'contentType',
+		type: 'options',
+		noDataExpression: true,
+		options: [
+			{ name: 'HTML', value: 'html' },
+			{ name: 'HTML and Text', value: 'both' },
+			{ name: 'Template', value: 'template' },
+			{ name: 'Text', value: 'text' },
+		],
+		default: 'html',
+		description: 'What to use as the body of the email',
+		displayOptions: { show: showForSend },
+	},
+	{
+		...templateSelect,
+		displayOptions: { show: { ...showForSend, contentType: ['template'] } },
+	},
+	{
+		displayName: 'Subject',
+		name: 'subject',
+		type: 'string',
+		required: true,
+		default: '',
+		placeholder: 'e.g. Your order is on its way',
+		displayOptions: { show: { ...showForSend, contentType: ['html', 'both', 'text'] } },
+	},
+	{
+		displayName: 'Subject',
+		name: 'subject',
+		type: 'string',
+		default: '',
+		description: 'Leave empty to use the subject saved in the template',
+		displayOptions: { show: { ...showForSend, contentType: ['template'] } },
+	},
+	{
+		displayName: 'HTML',
+		name: 'html',
+		type: 'string',
+		typeOptions: { editor: 'htmlEditor', rows: 6 },
+		required: true,
+		default: '',
+		displayOptions: { show: { ...showForSend, contentType: ['html', 'both'] } },
+	},
+	{
+		displayName: 'Text',
+		name: 'text',
+		type: 'string',
+		typeOptions: { rows: 6 },
+		required: true,
+		default: '',
+		displayOptions: { show: { ...showForSend, contentType: ['text', 'both'] } },
+	},
+	{
+		displayName: 'Template Variables',
+		name: 'variables',
+		type: 'fixedCollection',
+		typeOptions: { multipleValues: true, multipleValueButtonText: 'Add Variable' },
+		default: {},
+		description: 'Values that replace the variables in the template',
+		displayOptions: { show: { ...showForSend, contentType: ['template'] } },
+		options: [
+			{
+				displayName: 'Variable',
+				name: 'values',
+				values: [
+					{
+						displayName: 'Name',
+						name: 'name',
+						type: 'string',
+						default: '',
+						placeholder: 'e.g. first_name',
+					},
+					{
+						displayName: 'Value',
+						name: 'value',
+						type: 'string',
+						default: '',
+					},
+				],
+			},
+		],
+	},
+	{
+		displayName: 'Options',
+		name: 'options',
+		type: 'collection',
+		placeholder: 'Add option',
+		default: {},
+		displayOptions: { show: showForSend },
+		options: [
+			{
+				displayName: 'Attachments',
+				name: 'attachments',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. data',
+				description:
+					'Names of the binary fields to attach, separated by commas. Attachments can be up to 10 MB in total.',
+			},
+			{
+				displayName: 'BCC',
+				name: 'bcc',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. nathan@example.com',
+				description: 'Hidden recipient addresses without names, separated by commas',
+			},
+			{
+				displayName: 'CC',
+				name: 'cc',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. nathan@example.com',
+				description: 'Copied recipient addresses without names, separated by commas',
+			},
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. order-1234-confirmation',
+				description:
+					'A unique value for this email. If the same key is used again, eusend returns the first email instead of sending another one.',
+			},
+			{
+				displayName: 'Reply To',
+				name: 'replyTo',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. support@example.com',
+				description: 'Addresses that receive replies, without names, separated by commas',
+			},
+			{
+				displayName: 'Send At',
+				name: 'scheduledAt',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. in 1 hour',
+				description:
+					'When to send the email, up to 30 days ahead. Use a date with a time zone, such as 2027-01-15T09:00:00+01:00, or a phrase like "in 1 hour".',
+			},
+			{
+				displayName: 'Tags',
+				name: 'tags',
+				type: 'fixedCollection',
+				typeOptions: { multipleValues: true, multipleValueButtonText: 'Add Tag' },
+				default: {},
+				description: 'Labels for finding this email later and for your webhooks',
+				options: [
+					{
+						displayName: 'Tag',
+						name: 'values',
+						values: [
+							{
+								displayName: 'Name',
+								name: 'name',
+								type: 'string',
+								default: '',
+								placeholder: 'e.g. category',
+								description: 'Letters, numbers, underscores and dashes',
+							},
+							{
+								displayName: 'Value',
+								name: 'value',
+								type: 'string',
+								default: '',
+								placeholder: 'e.g. order_confirmation',
+								description: 'Letters, numbers, underscores and dashes',
+							},
+						],
+					},
+				],
+			},
+			{
+				displayName: 'Track Clicks',
+				name: 'trackClicks',
+				type: 'boolean',
+				default: false,
+				description:
+					'Whether to count link clicks. Without this option, your workspace setting is used.',
+			},
+			{
+				displayName: 'Track Opens',
+				name: 'trackOpens',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to count opens. Without this option, your workspace setting is used.',
+			},
+		],
+	},
+];
