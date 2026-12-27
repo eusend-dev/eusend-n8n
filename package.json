@@ -1,6 +1,6 @@
 {
 	"name": "@eusend_dev/n8n-nodes-eusend",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n node for eusend, the EU-native email API. Send emails and manage contacts from your workflows.",
 	"license": "MIT",
 	"homepage": "https://eusend.dev/docs/integrations/n8n",
