@@ -10,6 +10,8 @@ In n8n, go to **Settings > Community nodes > Install** and enter `@eusend_dev/n8
 
 The node needs n8n 2.46.1 or later.
 
+On n8n 3.0 or later, set `N8N_UNVERIFIED_PACKAGES_ENABLED=true` on your instance and restart it first. n8n blocks community nodes it has not verified by default, and this one is waiting for review. For the same reason it is not available on n8n Cloud yet.
+
 ## Credentials
 
 1. Create a free account at [eusend.dev](https://eusend.dev) and [verify your sending domain](https://eusend.dev/docs/domains).
